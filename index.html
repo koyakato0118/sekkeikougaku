@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>設計工学1 過去問対策 - 2010〜2023</title>
+  <style>
+    :root {
+      --ink:#17202a; --muted:#64707d; --paper:#fff; --bg:#e9edf0;
+      --navy:#173a5e; --teal:#0d7a74; --gold:#b9770e; --red:#a83a32;
+      --line:#cfd7de; --soft:#f3f7f8; --answer:#f6fbf9;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.75}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:280px;background:linear-gradient(180deg,#173a5e,#102b47);color:#fff;padding:24px 18px;overflow-y:auto;z-index:20;box-shadow:3px 0 18px #102b4730}
+    .sidebar-title{font-size:19px;font-weight:900;line-height:1.4;margin-bottom:5px}.sidebar-sub{font-size:12px;color:#c9d8e3;margin-bottom:18px}
+    .sidebar nav{display:grid;gap:5px;margin:18px 0}.sidebar nav a{color:#eaf3f7;text-decoration:none;border-radius:7px;padding:8px 10px;border-left:3px solid transparent;font-weight:700;font-size:14px}
+    .sidebar nav a:hover,.sidebar nav a.active{background:#ffffff16;border-left-color:#58c9bd;color:#fff}
+    .sidebar-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}.sidebar-actions button{font-size:12px;padding:6px}
+    .progress-panel{margin-top:14px;padding:13px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0d}
+    .progress-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:800}
+    .progress-panel-head strong{font-size:20px;color:#7fe0d5}
+    .progress-track{height:8px;margin:8px 0 10px;border-radius:999px;background:#ffffff25;overflow:hidden}
+    .progress-track>span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#58c9bd,#8ce4da);transition:width .25s ease}
+    .progress-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px;text-align:center;font-size:10px;color:#c9d8e3}
+    .progress-counts strong{display:block;color:#fff;font-size:14px;line-height:1.2}
+    .progress-panel label{display:block;margin-top:8px;color:#c9d8e3;font-size:11px;font-weight:700}
+    #statusFilter{width:100%;margin-top:3px;border:0;border-radius:7px;padding:6px 8px;color:var(--navy);font:inherit;background:#fff}
+    .progress-panel-buttons{display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:9px}.progress-panel-buttons button{font-size:11px;padding:6px 8px}.progress-panel-buttons .reset-progress{color:var(--red)}
+    .sidebar-note{font-size:11px;color:#b9ccd8;border-top:1px solid #ffffff25;padding-top:14px;margin-top:18px}
+    button,input{font:inherit}
+    button{border:1px solid #ffffff70;background:#fff;color:var(--navy);border-radius:7px;padding:6px 11px;cursor:pointer;font-weight:700}
+    button:hover{background:#e8f3f2}
+    #search{width:100%;border:0;border-radius:7px;padding:8px 10px}
+    main{max-width:1080px;margin:0 0 60px 280px;background:var(--paper);min-height:100vh;box-shadow:0 6px 30px #1d2b3630}
+    .page{padding:48px 54px;border-bottom:1px solid var(--line);scroll-margin-top:14px}
+    .cover{background:linear-gradient(145deg,#f8fbfc 0 70%,#e4f0ef 70%);padding-top:78px;padding-bottom:78px}
+    .eyebrow{color:var(--teal);font-weight:800;letter-spacing:.16em;font-size:12px}
+    h1{color:var(--navy);font-size:32px;line-height:1.35;margin:12px 0 6px}
+    h2{color:var(--navy);font-size:25px;border-bottom:3px solid var(--teal);padding-bottom:7px;margin:0 0 16px}
+    h3{color:var(--navy);font-size:18px;margin:24px 0 8px}
+    h4{margin:16px 0 5px;color:var(--teal)}
+    .lead{font-size:18px;max-width:38em;color:#354654}
+    .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+    .badge{border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px;background:#fff}
+    .meta{margin-top:30px;border-left:5px solid var(--gold);padding:12px 16px;background:#fff8e8;max-width:42em}
+    .progress-overview{max-width:42em;margin-top:18px;padding:17px 19px;border:1px solid #b7dcd7;border-radius:12px;background:#ffffffd9;box-shadow:0 5px 18px #173a5e0d}
+    .progress-overview-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}.progress-overview-title{font-weight:900;color:var(--navy)}.progress-overview-percent{font-size:27px;font-weight:900;line-height:1;color:var(--teal)}
+    .progress-overview .progress-track{height:10px;background:#dbe7e7;margin:11px 0}.progress-overview .progress-track>span{background:linear-gradient(90deg,var(--teal),#4fb8ad)}
+    .progress-overview-stats{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}.progress-overview-stats strong{color:var(--ink);font-size:17px}.progress-overview-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:11px;color:var(--muted)}.progress-overview-footer button{border-color:#9bc9c3;background:var(--teal);color:#fff}.progress-overview-footer button:hover{background:#08645f}
+    .toc{columns:2;column-gap:36px;padding-left:22px}
+    .toc li{break-inside:avoid;margin:.35em 0}.toc a{color:var(--navy);text-decoration:none}.toc a:hover{text-decoration:underline}
+    .summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+    .card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--soft);break-inside:avoid}
+    .card h4{margin-top:0}.card ul{margin:.3em 0;padding-left:1.25em}
+    .study-guide{margin-top:20px}.study-guide>h3{display:flex;align-items:center;gap:10px;font-size:20px;margin-top:28px}.study-guide>h3::after{content:"";height:1px;background:var(--line);flex:1}
+    .term-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0 18px}
+    .term{border:1px solid #cfdae0;border-radius:9px;padding:12px 14px;background:#fbfdfe}.term h4{margin:0 0 4px;color:var(--navy);font-size:15px}.term p{margin:.25em 0}.term ul{margin:.3em 0;padding-left:1.25em}
+    .must-know{background:#edf7f6;border:1px solid #b7dcd7;border-radius:10px;padding:13px 16px;margin:13px 0}.must-know b{color:var(--teal)}
+    .past-title{margin-top:36px!important;background:var(--navy);color:#fff;padding:10px 14px;border-radius:8px}.past-title::after{display:none!important}
+    .formula{font-family:"Cambria Math","Times New Roman",serif;background:#fff;border:1px solid #d9e3e7;border-radius:6px;padding:7px 10px;margin:7px 0;display:block;overflow-wrap:anywhere}
+    .exam-tip{border-left:5px solid var(--gold);padding:9px 13px;background:#fff8e8;margin:13px 0}
+    .source-note{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
+    .question-list{display:grid;gap:10px;margin-top:15px}
+    details.question{border:1px solid var(--line);border-radius:9px;background:#fff;break-inside:avoid;overflow:hidden}
+    details.question[open]{box-shadow:0 3px 12px #173a5e12;border-color:#9bb7bd}
+    summary{cursor:pointer;list-style:none;padding:12px 42px 12px 14px;font-weight:800;color:var(--navy);position:relative;background:#f8fafb}
+    details.question>summary{padding-right:145px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"＋";position:absolute;right:14px;top:9px;font-size:21px;color:var(--teal)}
+    details[open] summary::after{content:"−"}
+    .year{display:inline-block;min-width:66px;color:#fff;background:var(--navy);border-radius:5px;padding:1px 7px;margin-right:7px;text-align:center;font-size:13px}
+    .progress-chip{position:absolute;right:42px;top:9px;min-width:91px;border:1px solid;border-radius:999px;padding:2px 8px;text-align:center;font-size:11px;line-height:1.7;letter-spacing:0;color:var(--muted);background:#fff;user-select:none;z-index:1}
+    .progress-chip:hover,.progress-chip:focus-visible{outline:2px solid #4fb8ad;outline-offset:1px}
+    .progress-chip.state-reviewing{color:#8a5900;border-color:#e1bd79;background:#fff8e8}.progress-chip.state-done{color:#096b65;border-color:#7bc8c0;background:#e9f7f5}
+    details.question[data-status="reviewing"]{border-left:5px solid var(--gold)}details.question[data-status="done"]{border-left:5px solid var(--teal)}
+    .question-body{padding:14px 16px 16px}
+    .original{border-left:4px solid var(--red);padding:9px 12px;background:#fff7f6;white-space:pre-line;margin-bottom:13px}
+    .original::before{content:"過去問原文";display:block;font-weight:800;color:var(--red);font-size:12px;letter-spacing:.08em;margin-bottom:5px}
+    .answer{background:var(--answer);border-left:4px solid var(--teal);padding:10px 13px}
+    .answer::before{content:"模範解答・解説";display:block;font-weight:800;color:var(--teal);font-size:12px;letter-spacing:.08em;margin-bottom:5px}
+    .answer p{margin:.35em 0}.answer ul,.answer ol{margin:.35em 0;padding-left:1.35em}
+    .answer li{margin:.24em 0}.draw{color:#78520a;background:#fff8e8;padding:5px 8px;border-radius:5px;display:block;margin-top:7px}
+    .pdf-embed{margin-top:12px;border:1px solid #b9c8d1;border-radius:8px;overflow:hidden;background:#eef3f5}.pdf-embed summary{background:#e7f0f3;color:var(--navy);padding:9px 38px 9px 12px;font-size:13px}.pdf-embed summary::after{top:5px}.pdf-frame{display:block;width:100%;height:720px;border:0;background:#dfe6ea}.pdf-fallback{padding:8px 12px;font-size:12px;color:var(--muted)}
+    .tag{display:inline-block;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:5px;font-size:11px;font-weight:500}
+    .hidden{display:none!important}
+    footer.page{min-height:auto;text-align:center;color:var(--muted);font-size:12px}
+    a.file{color:var(--teal);font-weight:700}
+    @media(max-width:900px){.sidebar{position:relative;width:100%;height:auto}.sidebar nav{display:flex;flex-wrap:wrap}.sidebar nav a{border-left:0;border-bottom:2px solid transparent}.sidebar nav a.active{border-bottom-color:#58c9bd}.sidebar-note{display:none}main{max-width:100%;margin:0}.page{padding:32px 22px}.summary-grid,.term-grid{grid-template-columns:1fr}.toc{columns:1}h1{font-size:27px}.pdf-frame{height:64vh}}
+    @media(max-width:560px){details.question>summary{padding-right:42px;padding-bottom:40px}.progress-chip{left:14px;right:auto;top:auto;bottom:8px}.progress-overview-footer{align-items:flex-start;flex-direction:column}.progress-overview-footer button{width:100%}}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-title">設計工学1<br>過去問対策</div>
+    <div class="sidebar-sub">用語解説＋ジャンル別過去問</div>
+    <input id="search" type="search" placeholder="用語・問題・年度を検索" aria-label="資料内検索">
+    <div class="sidebar-actions"><button id="openAll">解答を開く</button><button id="closeAll">解答を閉じる</button></div>
+    <div class="progress-panel" aria-label="学習進捗">
+      <div class="progress-panel-head"><span>学習の進捗</span><strong data-progress-percent>0%</strong></div>
+      <div class="progress-track" role="progressbar" aria-label="完了率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-progress-bar></span></div>
+      <div class="progress-counts">
+        <span><strong data-count="todo">0</strong>未着手</span>
+        <span><strong data-count="reviewing">0</strong>復習中</span>
+        <span><strong data-count="done">0</strong>完了</span>
+      </div>
+      <label for="statusFilter">問題を状態で絞り込む</label>
+      <select id="statusFilter">
+        <option value="all">すべて表示</option>
+        <option value="todo">未着手のみ</option>
+        <option value="reviewing">復習中のみ</option>
+        <option value="done">完了のみ</option>
+      </select>
+      <div class="progress-panel-buttons"><button class="continue-study">次の問題へ</button><button class="reset-progress" title="すべて未着手に戻す">リセット</button></div>
+    </div>
+    <nav aria-label="章ナビゲーション">
+      <a href="#guide">0. 学習ガイド</a>
+      <a href="#screw">1. ねじ・ボルト</a>
+      <a href="#rolling">2. 転がり軸受</a>
+      <a href="#sliding">3. すべり軸受・潤滑</a>
+      <a href="#transmission">4. 歯車・ベルト・チェーン</a>
+      <a href="#shaft">5. 軸・キー・軸継手</a>
+      <a href="#refs">参照資料</a>
+    </nav>
+    <div class="sidebar-note">各章は「語句・原理解説 → 過去問 → 模範解答」の順です。図表が必要な問題は元問題PDFをその場で開けます。</div>
+  </aside>
+
+  <main>
+    <section class="page cover">
+      <div class="eyebrow">DESIGN ENGINEERING 1 · EXAM GUIDE</div>
+      <h1>設計工学1<br>ジャンル別 過去問・模範解答集</h1>
+      <p class="lead">2010〜2023年度の掲載過去問と授業資料を、ねじ・軸受・伝動要素・軸系に再編。各章の用語と原理を学んだ直後に、そのジャンルの全過去問を解ける学習ページ。</p>
+      <div class="badge-row"><span class="badge">過去問11回分</span><span class="badge">5ジャンル</span><span class="badge">詳しい語句解説</span><span class="badge">元問題PDF内蔵</span></div>
+      <div class="meta"><b>使い方</b><br>左のサイドバーから章を選び、最初に語句・原理を確認する。その下の過去問を自力で説明し、トグルを開いて模範解答と比較する。</div>
+      <div class="progress-overview" aria-live="polite">
+        <div class="progress-overview-head"><div class="progress-overview-title">過去問の学習状況</div><div class="progress-overview-percent" data-progress-percent>0%</div></div>
+        <div class="progress-track" role="progressbar" aria-label="完了率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-progress-bar></span></div>
+        <div class="progress-overview-stats"><span><strong data-count="done">0</strong> 問完了</span><span><strong data-count="reviewing">0</strong> 問復習中</span><span>全 <strong data-count="total">0</strong> 問</span></div>
+        <div class="progress-overview-footer"><span>問題見出しの状態ボタンを押すと、進捗がこのブラウザに自動保存されます。</span><button class="continue-study">次の問題に取り組む</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="guide">
+      <h2>学習ガイド・答案の作り方</h2>
+      <p>各ジャンルは、先に用語・原理を読み、その直下の過去問で確認できる構成です。章の移動には左サイドバーを使ってください。</p>
+      <h3>説明問題の基本形</h3>
+      <div class="summary-grid">
+        <div class="card"><h4>① 定義</h4><p>「何であるか」を1文で先に書く。名称だけで終わらせない。</p></div>
+        <div class="card"><h4>② 原理・構造</h4><p>力、運動、接触、潤滑の関係を図と矢印で示す。</p></div>
+        <div class="card"><h4>③ 特徴</h4><p>長所と短所、対応できる荷重、使用条件を対で書く。</p></div>
+        <div class="card"><h4>④ 用途・注意</h4><p>代表例と、選定・組付け・使用時の注意点を添える。</p></div>
+      </div>
+      <div class="exam-tip"><b>作図の採点対策：</b>外形の美しさより、「部品名」「荷重方向」「運動方向」「接触点」「力の向き」が読み取れることを優先する。</div>
+    </section>
+
+    <section class="page genre" id="screw">
+      <h2>1. ねじ・ボルト</h2>
+      <p>全11回で出題。種類と用途、効率・セルフロッキング、緩み止め、ボルト締結、ボールねじが中心である。</p>
+      <div class="study-guide">
+        <h3>語句・原理解説</h3>
+        <div class="term-grid">
+          <div class="term"><h4>つる巻線・ピッチ・リード・条数</h4><p>つる巻線は円筒面上のらせん。ピッチpは隣接するねじ山の軸方向間隔、リードlは1回転で進む距離、条数nは独立したつる巻線の本数である。</p><span class="formula">l = np　／　tanβ = l/(πd₂)</span><p>多条ねじは同じピッチでも早く進むが、リード角が大きくなりセルフロッキングしにくい。</p></div>
+          <div class="term"><h4>ねじ山の種類</h4><ul><li><b>メートルねじ：</b>ねじ角60°、mm系の一般締結用。</li><li><b>ユニファイねじ：</b>ねじ角60°、インチ系。</li><li><b>管用ねじ：</b>配管接続用。平行とテーパがあり、後者は気密に有利。</li><li><b>台形・角ねじ：</b>送り・動力伝達用。三角ねじより効率が高い。</li></ul></div>
+          <div class="term"><h4>ねじの3つの目的</h4><ul><li><b>締結：</b>ボルト・ナット、小ねじ。</li><li><b>運動・動力伝達：</b>送りねじ、ジャッキ、ボールねじ。</li><li><b>調整・測定：</b>マイクロメータ、位置決めねじ、弁。</li></ul><p>説明では「回転を直線運動へ変換する」点を明記する。</p></div>
+          <div class="term"><h4>正効率・逆効率</h4><p>ねじ山をリード角βの斜面として平面展開し、摩擦角ρを含む力の釣合いから導く。</p><span class="formula">正効率 η = tanβ / tan(β+ρ)<br>逆効率 η′ = tan(β−ρ) / tanβ</span><p>正効率は回転→軸移動、逆効率は軸力→回転の効率。</p></div>
+          <div class="term"><h4>セルフロッキング</h4><p>ρ≧βのとき、軸方向荷重だけではねじが逆回転しない現象。ジャッキの保持には有利だが、逆駆動したい送り機構には不向き。高効率なボールねじでは通常期待できない。</p></div>
+          <div class="term"><h4>小ねじ・止めねじ・タッピングねじ・座金</h4><p>小ねじは頭で部品を締結、止めねじは先端で軸上部品の位置・回転を拘束、タッピングねじは下穴に雌ねじを成形しながら締結する。座金は面圧分散、座面保護、緩み止め補助に使う。</p></div>
+          <div class="term"><h4>通し・押さえ・植え込みボルト</h4><p><b>通し：</b>両部材を貫通しナットで締める。<b>押さえ：</b>一方の部材の雌ねじへ直接締める。<b>植え込み：</b>一端を本体へ固定し他端をナットで締め、頻繁な着脱でも本体雌ねじを傷めにくい。</p></div>
+          <div class="term"><h4>締付け線図</h4><p>ボルトを引張ばね、被締結体を圧縮ばねとみなし、力-変形線図の交点で初期締付け力F₀を示す。外力Wのうちボルトが負担する増分は剛性比で決まる。</p><span class="formula">ΔF<sub>b</sub> = C<sub>b</sub>/(C<sub>b</sub>+C<sub>c</sub>) · W</span><p>被締結体圧縮力が0になると接合面が分離する。</p></div>
+          <div class="term"><h4>緩みと緩み止め</h4><p>振動・衝撃、座面のへたり、温度変化、締付け不足により軸力が低下する。対策は①摩擦維持、②回転の機械的拘束、③接着、④適正軸力管理に分類して説明する。例：ダブルナット、割ピン、舌付き座金、接着剤。</p></div>
+          <div class="term"><h4>ボールねじ</h4><p>ねじ軸とナットの間を循環する玉で転がり接触にする。長所は高効率、低摩擦、高精度、発熱小。短所は高価、異物に弱い、予圧・循環機構が必要、逆駆動しやすいこと。</p></div>
+        </div>
+        <div class="must-know"><b>この章の答案で必ず書くこと：</b>用語問題は定義＋式＋用途、種類問題は形状＋目的、効率問題は展開斜面と力の向き、締結問題は部材・雌ねじ・ナットの位置を図示する。</div>
+      </div>
+      <div class="source-note">授業資料対応：<a class="file" href="./ねじの効率.pdf">ねじの効率.pdf</a>（正効率・逆効率・セルフロッキング）。ボールねじは「転がり軸受2」の末尾も参照。</div>
+      <h3 class="past-title">ジャンル別過去問・模範解答</h3>
+      <div class="question-list" data-genre="ねじ ボルト">
+        <details class="question"><summary><span class="year">2010</span>リード・ピッチ・条数、三角ねじ</summary><div class="question-body"><div class="original">ねじのリード、ピッチ、条数、三角ねじについて説明せよ。</div><div class="answer"><ul><li><b>ピッチ</b>は隣り合うねじ山の対応点間の軸方向距離、<b>リード</b>はねじを1回転したときの軸方向移動量で、n条ねじでは l=np。</li><li><b>条数</b>は独立したつる巻線の本数。多条ねじは同じピッチでもリードが大きく、早送りに適する。</li><li><b>三角ねじ</b>は山形が三角形で、メートルねじ等の締結用に広く使う。摩擦が大きく、セルフロッキングを得やすい。</li></ul><span class="draw">作図：1条・2条ねじのつる巻線と、p・lを軸方向に記入する。</span></div></div></details>
+        <details class="question"><summary><span class="year">2011</span>ねじのつる巻線とリード</summary><div class="question-body"><div class="original">ねじのつる巻線とリードについて説明せよ。</div><div class="answer"><p>つる巻線は円筒面上を一定の傾きで進むらせんであり、ねじ山の基準線となる。ねじを1回転したとき、つる巻線が軸方向に進む距離がリードである。1条ねじではリード＝ピッチ、多条ねじではリード＝条数×ピッチ。</p><span class="draw">作図：円筒を平面展開し、底辺πd₂、高さlの直角三角形を描けば tanβ=l/(πd₂)。</span></div></div></details>
+        <details class="question"><summary><span class="year">2013</span>正効率・逆効率の導出</summary><div class="question-body"><div class="original">ねじの正効率と逆効率を表現する式を、ねじの力学モデルを用いて導け。式には、ねじのリード角βと摩擦角ρを用いること。また、ねじの力学モデルの図を描くこと。</div><div class="answer"><p>ねじ山を傾斜角βの斜面として展開する。軸方向荷重Qを上げるとき、周方向力F=Q tan(β+ρ)。1回転の入力仕事はπd₂F、出力仕事はQlで、l=πd₂tanβより、</p><span class="formula">正効率 η = Ql/(πd₂F) = tanβ/tan(β+ρ)</span><p>荷重でねじを逆駆動するとF=Q tan(β−ρ)だから、</p><span class="formula">逆効率 η′ = πd₂F/(Ql) = tan(β−ρ)/tanβ</span><p>ρ≧βではF≦0となり、荷重だけでは逆駆動しない。</p></div></div></details>
+        <details class="question"><summary><span class="year">2014</span>ねじの種類、緩み止め、ボルト締結法</summary><div class="question-body"><div class="original">(1) 小ねじ、止めねじ、タッピングねじ、座金について図を描いて説明せよ。また、どのような目的で使われるのか説明せよ。
+(2) ねじの緩みを防止する方法を2つあげて説明せよ。
+(3) ボルトによる部材の締結法である、通しボルト、押さえボルト、植え込みボルトについて図を描いて説明せよ。</div><div class="answer"><ul><li><b>小ねじ</b>：頭付きでナットまたは雌ねじに締結。<b>止めねじ</b>：頭なしで軸上の部品等を押さえる。<b>タッピングねじ</b>：相手材に雌ねじを成形しながら締結。<b>座金</b>：面圧分散、座面保護、緩み止め補助。</li><li>緩み止め例：ダブルナット、割ピン付き溝付きナット、舌付き座金、ねじ用接着剤。構造と「回転を拘束する／摩擦を維持する」原理を添える。</li><li><b>通しボルト</b>は貫通穴＋ナット、<b>押さえボルト</b>は一方の部材の雌ねじへ締結、<b>植え込みボルト</b>は一端を本体に植え込み他端をナットで締結する。</li></ul></div></div></details>
+        <details class="question"><summary><span class="year">2015</span>効率の導出、すべり・ボール・静圧ねじ</summary><div class="question-body"><div class="original">(1) ねじの正効率と逆効率を表現する式を、ねじの力学モデルを用いて導け。式には、ねじのリード角βと摩擦角ρを用いること。また、ねじの力学モデルの図を描くこと。
+(2) すべりねじ、ボールねじ、静圧ねじについて説明せよ。</div><div class="answer"><p>効率式は2013年と同じ。正効率η=tanβ/tan(β+ρ)、逆効率η′=tan(β−ρ)/tanβ。</p><ul><li><b>すべりねじ</b>：ねじ面がすべり接触。安価で減衰性・セルフロッキングを得やすいが摩擦・摩耗が大きい。</li><li><b>ボールねじ</b>：循環する玉を介した転がり接触。高効率、高精度、低摩擦だが高価で逆駆動しやすい。</li><li><b>静圧ねじ</b>：外部から加圧流体を供給し、非接触に近い状態で支持。摩擦・摩耗が極小だが供給装置が必要。</li></ul></div></div></details>
+        <details class="question"><summary><span class="year">2016</span>リード・ピッチ・多条ねじ、利用目的</summary><div class="question-body"><div class="original">(1) ねじのリード、ピッチ、多条ねじについて図を描いて説明せよ。
+(2) ねじが利用される目的を3つに分類して説明し、それぞれの応用例をあげよ。</div><div class="answer"><p>リード・ピッチの関係はl=np。多条ねじは複数のつる巻線を持ち、1回転当たりの移動量が大きい。</p><ol><li><b>締結</b>：ボルト・ナット、小ねじ。</li><li><b>運動／動力伝達</b>：送りねじ、ボールねじ、ジャッキ。</li><li><b>調整・測定</b>：マイクロメータ、位置決めねじ、弁の開閉。</li></ol><p>答案では目的、入力と出力、代表例を対応させる。</p></div></div></details>
+        <details class="question"><summary><span class="year">2017</span>効率、セルフロッキング、止めねじ・タッピングねじ</summary><div class="question-body"><div class="original">(1) ねじの正効率と逆効率を表現する式を、ねじの力学モデルを用いて導け。式には、ねじのリード角βと摩擦角ρを用いること。また、ねじの力学モデルの図を描くこと。
+(2) ねじのセルフロッキング現象について説明せよ。
+(3) 止めねじ、タッピングねじについて図を描いて説明せよ。また、どのような目的で使われるのか説明せよ。</div><div class="answer"><p>効率式は2013年参照。セルフロッキングは摩擦角ρがリード角β以上のとき、軸方向荷重を加えてもねじが逆回転しない現象である。ジャッキの保持や緩み防止に有用だが、逆駆動を必要とする送り機構には不向き。</p><p>止めねじは軸とハブ等の相対移動を先端で拘束し、タッピングねじは下穴に雌ねじを形成しながら薄板等を締結する。</p></div></div></details>
+        <details class="question"><summary><span class="year">2018</span>ねじ形状とボルト締結法</summary><div class="question-body"><div class="original">(1) 三角ねじの一般用メートルねじ、ユニファイねじ、管用ねじについて説明せよ。また、メートル台形ねじについて説明せよ。
+(2) ボルトによる部材の締結法である、通しボルト、押さえボルト、植え込みボルトについて図を描いて説明せよ。</div><div class="answer"><ul><li><b>メートルねじ</b>：ねじ角60°、寸法をmmで表す一般的な締結ねじ。<b>ユニファイねじ</b>：ねじ角60°のインチ系。<b>管用ねじ</b>：配管接続用で、平行・テーパがあり気密性を得る。<b>メートル台形ねじ</b>：ねじ角30°で、送り・動力伝達に用いる。</li><li>通し・押さえ・植え込みボルトの違いは2014年参照。部材、雌ねじ、ナットの位置を図示する。</li></ul></div></div></details>
+        <details class="question"><summary><span class="year">2019</span>緩み止め3方法、ボールねじ</summary><div class="question-body"><div class="original">(1) ねじの緩みを防止する方法を3つあげて説明せよ。
+(2) ボールねじの長所と短所を説明せよ。</div><div class="answer"><p>緩み止めは、例えば①ダブルナットで相互に軸力を与える、②割ピンや舌付き座金で回転を機械的に拘束する、③ねじ用接着剤でねじ面を固定する、の3原理を図とともに説明する。</p><p><b>ボールねじ</b>の長所は高効率、小摩擦、高精度、発熱が少ないこと。短所は高価、異物に弱い、バックラッシ対策や予圧が必要、逆駆動しやすく落下防止ブレーキ等が必要なこと。</p></div></div></details>
+        <details class="question"><summary><span class="year">2021</span>ボルト締結法、止めねじ・タッピングねじ</summary><div class="question-body"><div class="original">(1) ボルトによる部材の締結法である、通しボルト、押さえボルト、植え込みボルトについて図を描いて説明せよ。
+(2) 止めねじ、タッピングねじについて図を描いて説明せよ。また、どのような目的で使われるのか説明せよ。</div><div class="answer"><p>2014年とほぼ同型。通しボルトはナットが必要、押さえボルトは本体側の雌ねじを用い、植え込みボルトは頻繁な着脱時に本体雌ねじを傷めにくい。止めねじは軸上部品の位置決め・回り止め、タッピングねじは薄板等への簡易締結に用いる。</p><span class="draw">図には「貫通穴／雌ねじ」「ナット」「ボルト頭」「植え込み端」を明記する。</span></div></div></details>
+        <details class="question"><summary><span class="year">2023</span>締付け線図と外力、ボールねじ</summary><div class="question-body"><div class="original">(1) ボルトによる締結の締付け線図について図を描いて説明せよ。また、ボルト締結体に外力が作用する場合について、締付け線図を用いて説明せよ。
+(2) ボールねじの長所と短所を説明せよ。</div><div class="answer"><p>締付け線図は横軸を変形量、縦軸を力とし、ボルトの引張ばね線と被締結体の圧縮ばね線の交点で初期締付け力F₀を表す。外力Wが作用すると、ボルト軸力はC<sub>b</sub>/(C<sub>b</sub>+C<sub>c</sub>)·Wだけ増加し、被締結体の圧縮力は残りだけ減少する。圧縮力が0になると分離する。</p><p>ボールねじの長短は2019年参照。高効率と逆駆動しやすさを対で書く。</p><span class="draw">作図：傾きが逆向きの2直線、F₀、外力後の軸力増加と締付け力減少を記入。</span></div></div></details>
+      </div>
+    </section>
+
+    <section class="page genre" id="rolling">
+      <h2>2. 転がり軸受</h2>
+      <p>種類・荷重方向・予圧の定番問題から、近年は寿命と定格荷重の説明へ重点が移っている。</p>
+      <div class="study-guide">
+        <h3>語句・原理解説</h3>
+        <div class="term-grid">
+          <div class="term"><h4>基本構造</h4><p>内輪、外輪、転動体（玉・ころ）、保持器からなる。軌道輪と転動体の接触形状が、負荷能力、摩擦、剛性、許容回転数を決める。</p><p>断面図問題では、部品名に加えて軸・ハウジング側も示す。</p></div>
+          <div class="term"><h4>ラジアル荷重とアキシアル荷重</h4><p>ラジアル荷重は軸に直角、アキシアル荷重は軸方向。軸受写真の判別では、接触角を結ぶ作用線がどの方向の荷重を受けられるかを見る。</p></div>
+          <div class="term"><h4>深溝玉軸受</h4><p>最も汎用的。ラジアル荷重を主に、両方向の中程度のアキシアル荷重も受ける。摩擦が小さく高速向きだが、大きな傾きには不向き。</p></div>
+          <div class="term"><h4>アンギュラ玉軸受</h4><p>接触角を持ち、ラジアル荷重と一方向アキシアル荷重の合成荷重を受ける。通常は正面・背面・並列に組み合わせ、予圧を与えて使用する。</p></div>
+          <div class="term"><h4>ころ軸受</h4><p>線接触のため玉軸受より負荷容量・剛性が大きい。円筒ころはラジアル、円すいころはラジアル＋一方向アキシアル、針状ころは小さな断面で大きなラジアル荷重に適する。</p></div>
+          <div class="term"><h4>自動調心・スラスト軸受</h4><p>自動調心軸受は外輪軌道が球面で、軸のたわみや取付誤差を許容する。スラスト軸受は主に軸方向荷重を受け、一般にラジアル荷重は受けない。</p></div>
+          <div class="term"><h4>予圧の目的</h4><p>あらかじめ荷重を与えて内部すきまをなくし、剛性、回転精度、位置決め精度を高め、振動・転動体の滑りを抑える。過大予圧は摩擦・発熱・寿命低下の原因。</p></div>
+          <div class="term"><h4>定位置予圧と定圧予圧</h4><p><b>定位置予圧：</b>間座・ナット等で内外輪の相対位置を固定。高剛性だが熱膨張で予圧が変わりやすい。<b>定圧予圧：</b>ばねでほぼ一定荷重を与え、温度変化に追従しやすい。</p></div>
+          <div class="term"><h4>基本動定格荷重 C</h4><p>一群の同一軸受を同一条件で回転させたとき、その90%が100万回転に達するまで転がり疲れを生じない一定荷重。単なる破壊荷重ではない。</p></div>
+          <div class="term"><h4>動等価荷重 P と寿命</h4><p>実際のラジアル・アキシアル荷重を、寿命上同じ影響を与える一定荷重Pへ換算する。</p><span class="formula">L₁₀=(C/P)<sup>p</sup> [10⁶ rev]<br>p=3（玉）、10/3（ころ）<br>L₁₀h=10⁶L₁₀/(60n)</span><p>荷重が少し増えるだけで寿命が大きく減る点が重要。</p></div>
+          <div class="term"><h4>選定の順序</h4><p>荷重方向・大きさ → 回転数 → 寿命 → 剛性・精度 → 芯ずれ → 寸法 → 潤滑・密封 → 取付・保守の順で形式と寸法を決める。</p></div>
+          <div class="term"><h4>代表的な損傷と注意</h4><p>転がり疲れによるフレーキング、クリープ、焼付き、圧痕、保持器損傷。はめあい、内部すきま、潤滑、異物、芯出し、取付荷重が寿命を左右する。</p></div>
+        </div>
+        <div class="must-know"><b>写真判別の順序：</b>①玉かころか、②接触角があるか、③軌道輪が分離形か、④外輪軌道が球面か、⑤ラジアル型かスラスト型か。名称の後に荷重方向と特徴まで書く。</div>
+      </div>
+      <div class="source-note">授業資料対応：<a class="file" href="./設計工学1（転がり軸受１）配布用.pdf">転がり軸受1</a>、<a class="file" href="./設計工学1（転がり軸受２）配布用.pdf">転がり軸受2</a>（形式、等価荷重、寿命、予圧）。</div>
+      <h3 class="past-title">ジャンル別過去問・模範解答</h3>
+      <div class="question-list" data-genre="転がり軸受">
+        <details class="question"><summary><span class="year">2010</span>転がり軸受とすべり軸受の構造・特性</summary><div class="question-body"><div class="original">転がり軸受、滑り軸受のそれぞれの構造と特性を説明せよ。</div><div class="answer"><p><b>転がり軸受</b>は内外輪の間に玉・ころを置き、転がり摩擦で軸を支持する。起動摩擦が小さく、規格化・交換が容易だが、疲労寿命、騒音、衝撃への弱さがある。<b>すべり軸受</b>は軸と軸受面を潤滑膜で隔てて支持し、高速・高荷重、静粛性、減衰性に優れるが、潤滑管理と起動時の摩耗に注意する。</p></div></div></details>
+        <details class="question"><summary><span class="year">2011</span>アンギュラ・スラスト・自動調心玉軸受</summary><div class="question-body"><div class="original">アンギュラ玉軸受、スラスト玉軸受、自動調心玉軸受のそれぞれの構造と特性について、深溝玉軸受と比較しながら説明せよ。</div><div class="answer"><ul><li><b>深溝玉</b>：ラジアル荷重主体で両方向の小さなアキシアル荷重も受ける、汎用・高速。</li><li><b>アンギュラ玉</b>：接触角を持ち、ラジアルと一方向アキシアルの合成荷重に強い。通常は対で使い予圧可能。</li><li><b>スラスト玉</b>：軸方向荷重専用で高速・ラジアル荷重には不向き。</li><li><b>自動調心玉</b>：外輪軌道が球面で軸の傾きを許容するが、軸方向負荷能力は大きくない。</li></ul></div></div></details>
+        <details class="question"><summary><span class="year">2013</span>軸受形式・荷重方向・予圧設計</summary><div class="question-body"><div class="original">軸受に関する表1に対して以下の問に答えよ。
+(1) 表中のA〜Dの軸受形式（軸受名）をそれぞれ答えよ。
+(2) 表中のH〜Kの負荷能力方向について、図中に示された記号を用いて答えよ。
+(3) 下図1は軸受形式Bの例を用いた設計図（設計途中）である。軸受に予圧を与えるための要素を追加して設計図を完成させ（フリーハンドでよい）、その予圧方式名を答えよ。</div><details class="pdf-embed"><summary>表1・設計図を元問題PDFで見る</summary><object class="pdf-frame" data="./過去問PDF/2013.pdf#page=1&view=FitH" type="application/pdf"></object><div class="pdf-fallback"><a class="file" href="./過去問PDF/2013.pdf#page=1">2013年度PDFを開く</a></div></details><div class="answer"><p>表の絵から、玉かころか、接触角、軌道輪の形を読み取る。代表解は深溝玉、アンギュラ玉、円筒ころ、スラストころ等。荷重方向はラジアル、片方向／両方向アキシアルを矢印で示す。</p><p>アンギュラ玉軸受は背面組合せ・正面組合せ等で対にし、間座やナットで軸方向に締めて予圧する。ばねを使わず軸受間の位置関係を固定する図なら<b>定位置予圧</b>。</p><span class="draw">判別順：転動体形状 → 接触角 → 外輪が自動調心か → スラスト専用か。</span></div></div></details>
+        <details class="question"><summary><span class="year">2014</span>形式・荷重方向、予圧の必要性と方式</summary><div class="question-body"><div class="original">(1) 表中のA〜Dの軸受形式（軸受名）をそれぞれ答えよ。
+(2) 表中のH〜Kの負荷能力方向について、図中に示された記号を用いて答えよ。
+(3) 軸受形式Bの軸受は複数組み合わせて使用する。このとき軸受に予圧を与える。予圧に関して以下の問に答えよ。
+(a) なぜ、予圧が必要かについて簡単に説明せよ。(b) 代表的な予圧形式は2つある。それぞれの名前を答えよ。(c) そのどちらかの予圧形式を用いて、下図1の設計図を完成させ答案用紙に描け。</div><details class="pdf-embed"><summary>軸受表・設計図を元問題PDFで見る</summary><object class="pdf-frame" data="./過去問PDF/2014.pdf#page=1&view=FitH" type="application/pdf"></object><div class="pdf-fallback"><a class="file" href="./過去問PDF/2014.pdf#page=1">2014年度PDFを開く</a></div></details><div class="answer"><p>予圧は内部すきまを除去し、軸系剛性、回転精度、位置決め精度を高め、転動体の滑りを抑えるために行う。代表は<b>定位置予圧</b>と<b>定圧予圧</b>。前者は間座・ナット等で変位を固定し高剛性、後者はばねでほぼ一定荷重を与え、温度変化に追従しやすい。</p></div></div></details>
+        <details class="question"><summary><span class="year">2015</span>写真による形式判別と予圧管理</summary><div class="question-body"><div class="original">(1) 軸受A〜Dについて、軸受形式（軸受名）ならびにアキシアル荷重、ラジアル荷重に対応できるかを答えよ。
+(2) 軸受形式Cの軸受は下図2のように複数組み合わせて使用する。このとき軸受に予圧を与える。
+(a) なぜ、予圧が必要かについて説明せよ。
+(b) 下図2の予圧形式をなんと呼ぶか。どのように予圧を管理しているかを簡単に説明せよ。</div><details class="pdf-embed"><summary>軸受写真・スピンドル図を元問題PDFで見る</summary><object class="pdf-frame" data="./過去問PDF/2015.pdf#page=1&view=FitH" type="application/pdf"></object><div class="pdf-fallback"><a class="file" href="./過去問PDF/2015.pdf#page=1">2015年度PDFを開く</a></div></details><div class="answer"><p>軸受写真から転動体と接触角を読み、名称と荷重方向を表にする。図2のようにナット・間座で軸受間変位を固定する場合は定位置予圧であり、間座寸法、締付け量、軸受の組合せ幅差などで予圧を管理する。予圧の目的と過大時の発熱・寿命低下も書く。</p></div></div></details>
+        <details class="question"><summary><span class="year">2016</span>形式判別とスピンドルの予圧</summary><div class="question-body"><div class="original">(1) 軸受A〜Dについて、軸受形式（軸受名）ならびにアキシアル荷重、ラジアル荷重に対応できるかを○×で答えよ。ただしアキシアル荷重に関しては、片側のみ対応可能の場合を△とする。
+(2) 下図2は、軸受Bを利用したスピンドルの例であり、軸受Bには予圧が与えられている。この図で使用している予圧形式をなんというか。</div><details class="pdf-embed"><summary>軸受写真・スピンドル図を元問題PDFで見る</summary><object class="pdf-frame" data="./過去問PDF/2016.pdf#page=1&view=FitH" type="application/pdf"></object><div class="pdf-fallback"><a class="file" href="./過去問PDF/2016.pdf#page=1">2016年度PDFを開く</a></div></details><div class="answer"><p>深溝玉はラジアル○・アキシアル○、アンギュラ玉はラジアル○・アキシアル△、スラスト玉はラジアル×・アキシアル○、円すいころはラジアル○・アキシアル△が基本。図で軸受位置がナット等により固定されていれば定位置予圧である。</p></div></div></details>
+        <details class="question"><summary><span class="year">2017</span>形式判別、定位置予圧の仕組みと注意点</summary><div class="question-body"><div class="original">(1) 軸受A〜Dについて、軸受形式（軸受名）ならびにアキシアル荷重、ラジアル荷重に対応できるか否かを○×で答えよ。ただしアキシアル荷重に関しては、片側のみ対応可能の場合を△とする。
+(2) 下図2に軸受Bの使用例を示すが、図ではどのような予圧形式が用いられているか。予圧形式名とその仕組みを説明せよ。また、この予圧形式を使用するときの注意点を述べよ。</div><details class="pdf-embed"><summary>軸受写真・スピンドル図を元問題PDFで見る</summary><object class="pdf-frame" data="./過去問PDF/2017.pdf#page=1&view=FitH" type="application/pdf"></object><div class="pdf-fallback"><a class="file" href="./過去問PDF/2017.pdf#page=1">2017年度PDFを開く</a></div></details><div class="answer"><p>予圧形式が定位置予圧なら、組合せ軸受の内外輪の相対変位を間座・ナット等で一定にし、弾性変形によって予圧を生む。高剛性だが、温度上昇による軸とハウジングの熱膨張差で予圧が増大しやすい。過大予圧による発熱、焼付き、寿命低下に注意する。</p></div></div></details>
+        <details class="question"><summary><span class="year">2018</span>アンギュラ玉軸受の予圧方法と効果</summary><div class="question-body"><div class="original">アンギュラ玉軸受は予圧をかけて使用することがあるが、予圧をかける方法と予圧の効果について説明せよ。</div><div class="answer"><p>アンギュラ玉軸受を正面・背面・並列などに組み合わせ、内外輪間座の寸法差、軸ナット、ばね等であらかじめ軸方向荷重を与える。方法は定位置予圧と定圧予圧に大別できる。効果は内部すきま除去、剛性・回転精度向上、振動抑制、転動体の滑り防止。過大予圧は摩擦、発熱、寿命低下を招く。</p></div></div></details>
+        <details class="question"><summary><span class="year">2019</span>玉軸受断面と寿命計算法</summary><div class="question-body"><div class="original">(1) 典型的なラジアル玉軸受とスラスト玉軸受の断面図を描き、各部品の名称を図中に記載せよ。
+(2) 玉軸受の寿命はどのように計算することができるか。「動定格荷重」の定義を述べた上で寿命計算法を示せ。</div><div class="answer"><p>断面図には内輪、外輪、玉、保持器（スラストでは軸軌道盤・ハウジング軌道盤）を記入する。</p><p>基本動定格荷重Cは、一定条件下で一群の同一軸受の90%が100万回転の基本定格寿命をもつ一定荷重。玉軸受の基本定格寿命はL₁₀=(C/P)³ [10⁶回転]。時間寿命はL₁₀h=10⁶L₁₀/(60n)。</p></div></div></details>
+        <details class="question"><summary><span class="year">2021</span>寿命、動定格荷重、動等価荷重、使い分け</summary><div class="question-body"><div class="original">(1) 真円型すべり軸受が軸を非接触で支持するメカニズムを流体力学的観点から説明せよ。
+(2) 転がり軸受の寿命はどのように推定されるか。「動定格荷重」、「動等価荷重」の意味を書くとともに、転がり軸受の寿命算出法について述べよ。
+(3) すべり軸受と転がり軸受の使い分けに関して、おおまかな指針を述べよ。</div><div class="answer"><p>(2) Cは基本動定格荷重、Pは実際のラジアル・アキシアル荷重を寿命上等価な一定荷重に換算した動等価荷重。L₁₀=(C/P)<sup>p</sup>、p=3（玉）、10/3（ころ）。回転数から時間寿命へ換算する。</p><p>(3) 転がり軸受は低起動摩擦、標準化、保守容易。すべり軸受は高速・高荷重、静粛性、衝撃・減衰性、分割構造で有利。速度、荷重、精度、寿命、潤滑、スペース、費用で選ぶ。</p><p>(1)はすべり軸受章を参照。</p></div></div></details>
+        <details class="question"><summary><span class="year">2023</span>断面図、基本動定格荷重、動圧・静圧軸受</summary><div class="question-body"><div class="original">(1) 典型的なラジアル玉軸受とスラスト玉軸受の断面図を描き、各部品の名称を図中に記載せよ。
+(2) 転がり軸受の寿命はどのように推定されるか。「基本動定格荷重」の意味を書くとともに、転がり軸受の寿命算出法について述べよ。
+(3) 「動圧軸受」と「静圧軸受」とはどのような軸受であるか。その動作原理の違いとそれぞれの特徴を述べよ。</div><div class="answer"><p>(1)(2)は2019年と同型。ころ軸受なら寿命指数10/3である点を加える。</p><p>(3) 動圧軸受は相対運動とくさび状すきまで圧力を自己発生し、外部加圧装置が不要だが停止時は支持圧力を失う。静圧軸受はポンプで加圧流体を供給し、停止時も非接触支持でき高剛性・高精度だが、装置が複雑で供給停止に弱い。</p></div></div></details>
+      </div>
+    </section>
+
+    <section class="page genre" id="sliding">
+      <h2>3. すべり軸受・潤滑</h2>
+      <p>Stribeck曲線と流体膜圧力の発生原理が核。図の横軸・縦軸、各領域、hと表面粗さRの関係を一体で覚える。</p>
+      <div class="study-guide">
+        <h3>語句・原理解説</h3>
+        <div class="term-grid">
+          <div class="term"><h4>トライボロジーと潤滑の目的</h4><p>摩擦・摩耗・潤滑を扱う学問。潤滑剤を介在させ、摩擦抵抗、発熱、表面損傷を低減し、機械の精度と寿命を保つ。粘度η、速度V、面圧p、表面粗さR、すきまが支配因子。</p></div>
+          <div class="term"><h4>Stribeck曲線</h4><p>縦軸に摩擦係数μ、横軸にηV/pなどの潤滑パラメータを取る。横軸が増すと境界→混合→流体潤滑へ移り、摩擦は一度低下してから粘性抵抗で緩やかに増える。</p></div>
+          <div class="term"><h4>境界潤滑</h4><p>油膜厚さh≪表面粗さR。表面突起同士の固体接触、凝着、掘り起こしが支配し、摩擦・摩耗が大きい。低速、高荷重、起動・停止時に生じやすい。</p></div>
+          <div class="term"><h4>混合潤滑</h4><p>h≈R。荷重の一部を油膜、一部を表面突起が負担する。速度・粘度の増加、荷重低下により流体潤滑へ近づく。</p></div>
+          <div class="term"><h4>流体潤滑</h4><p>h≫Rで2面が油膜により完全分離される。固体接触による摩耗はほぼなく、摩擦は主に油の粘性せん断で生じる。すべり軸受の定常運転で目指す状態。</p></div>
+          <div class="term"><h4>動圧効果</h4><p>相対運動する面が粘性流体を収束するくさび状すきまへ引き込み、流量の連続性により圧力を自己発生する。外部加圧不要だが、圧力は速度に依存し停止時に失われる。</p></div>
+          <div class="term"><h4>静圧効果</h4><p>ポンプから絞りを介して加圧流体を軸受ポケットへ供給し、外部圧力で荷重を支持する。停止時も低摩擦・高剛性・高精度だが、ポンプ、配管、制御、供給停止対策が必要。</p></div>
+          <div class="term"><h4>真円型ジャーナル軸受</h4><p>荷重で軸が偏心し、回転方向に収束する油膜すきまができる。軸表面が油を引き込み、圧力分布の合力が荷重と釣り合って軸が浮上する。</p><p>図には偏心、回転方向、最小油膜厚さ、圧力分布、荷重を記す。</p></div>
+          <div class="term"><h4>スラスト・スパイラル溝軸受</h4><p>軸方向荷重を受けるすべり軸受。スパイラル溝は回転により流体を内側へ送り、動圧を発生させる。溝方向と回転方向の組合せが逆だと圧力を得られない。</p></div>
+          <div class="term"><h4>転がり軸受との使い分け</h4><p>すべり軸受は高速・高荷重、静粛、衝撃、振動減衰、分割構造で有利。転がり軸受は起動摩擦が小さく、標準化・交換・保守が容易。速度、荷重、精度、寿命、潤滑設備、費用で選ぶ。</p></div>
+        </div>
+        <div class="must-know"><b>Stribeck曲線の答案：</b>軸名 → 3領域名 → h/R → 摩擦が支配される理由 → 動圧・静圧の違い、の順で書けば過去問の大半をカバーできる。</div>
+      </div>
+      <div class="source-note">授業資料対応：<a class="file" href="./設計工学1（すべり軸受１）配布用.pdf">すべり軸受1</a>、<a class="file" href="./設計工学1（すべり軸受２）配布用.pdf">すべり軸受2</a>。</div>
+      <h3 class="past-title">ジャンル別過去問・模範解答</h3>
+      <div class="question-list" data-genre="すべり軸受 潤滑 Stribeck">
+        <details class="question"><summary><span class="year">2010</span>転がり軸受とすべり軸受の比較</summary><div class="question-body"><div class="original">転がり軸受、滑り軸受のそれぞれの構造と特性を説明せよ。</div><div class="answer"><p>すべり軸受は軸と軸受面の間に油膜を形成し、面で荷重を支える。小径・簡単な構造にでき、高速・高荷重、静粛性、振動減衰性に優れる。反面、起動・停止時は油膜が不足して摩擦・摩耗が増え、潤滑油の供給・温度管理が必要。転がり軸受との比較は転がり軸受章を参照。</p></div></div></details>
+        <details class="question"><summary><span class="year">2013</span>領域3の膜厚と流体膜圧力</summary><div class="question-body"><div class="original">下図2は軸と軸受ならびに潤滑剤（油）の関係を示した図である。
+(1) 領域3における油膜厚さhと2面の表面粗さRの関係を示せ。
+(2) 領域3において軸受は流体膜の圧力を用いて軸を支持し、その発生方法は2種類に分類される。それぞれの方法では流体膜のどのような効果を用いるか答えよ。</div><details class="pdf-embed"><summary>Stribeck曲線を元問題PDFで見る</summary><object class="pdf-frame" data="./過去問PDF/2013.pdf#page=2&view=FitH" type="application/pdf"></object><div class="pdf-fallback"><a class="file" href="./過去問PDF/2013.pdf#page=2">2013年度PDFを開く</a></div></details><div class="answer"><p>(1) 流体潤滑領域では油膜が表面突起を完全に隔離するため、h≫R。</p><p>(2) ①相対運動とくさび膜作用による<b>動圧効果</b>、②外部ポンプの加圧流体による<b>静圧効果</b>。動圧は速度依存、静圧は停止時も支持可能。</p></div></div></details>
+        <details class="question"><summary><span class="year">2014</span>境界潤滑で摩擦が大きい理由</summary><div class="question-body"><div class="original">(1) 領域1では、なぜ摩擦係数が大きいのか。油膜厚さhと2面の表面粗さRの関係を用いて説明せよ。
+(2) 領域3において軸受は流体膜の圧力を用いて軸を支持し、その発生方法は2種類に分類される。それぞれ流体膜のどのような効果を用いるか答えよ。</div><details class="pdf-embed"><summary>Stribeck曲線を元問題PDFで見る</summary><object class="pdf-frame" data="./過去問PDF/2014.pdf#page=2&view=FitH" type="application/pdf"></object><div class="pdf-fallback"><a class="file" href="./過去問PDF/2014.pdf#page=2">2014年度PDFを開く</a></div></details><div class="answer"><p>(1) 領域1ではh≪Rで、油膜が表面突起を隔離できず、固体接触・凝着・掘り起こしが支配するため摩擦係数が大きい。(2) 動圧効果と静圧効果。発生源が相対運動か外部ポンプかを明記する。</p></div></div></details>
+        <details class="question"><summary><span class="year">2015</span>Stribeck曲線の領域1・3</summary><div class="question-body"><div class="original">下図3は軸と軸受ならびに潤滑剤（油）の関係を示した図である。
+(1) 領域1では、なぜ摩擦係数が大きいのか。油膜厚さhと2面の表面粗さRの関係を用いて説明せよ。
+(2) 領域3において軸受は流体膜の圧力を用いて軸を支持し、その発生方法は2種類に分類される。それぞれ流体膜のどのような効果を用いるか答えよ。</div><details class="pdf-embed"><summary>Stribeck曲線を元問題PDFで見る</summary><object class="pdf-frame" data="./過去問PDF/2015.pdf#page=2&view=FitH" type="application/pdf"></object><div class="pdf-fallback"><a class="file" href="./過去問PDF/2015.pdf#page=2">2015年度PDFを開く</a></div></details><div class="answer"><p>2014年と同型。領域1：h≪R、突起接触により高摩擦。領域3：h≫R、動圧または静圧で荷重を支持。答案では領域2を混合潤滑（h≈R）として図中に補うと理解が明確になる。</p></div></div></details>
+        <details class="question"><summary><span class="year">2016</span>3領域の名称・hとR、圧力発生法</summary><div class="question-body"><div class="original">下図3は相対運動をする2面間における潤滑状態と摩擦係数を示した図である。
+(1) 領域1〜3の名前と、それぞれの領域でのhとRの関係について答えよ。
+(2) 領域3において軸受は流体膜の圧力を用いて軸を支持するが、圧力の発生方法は2種類に分類される。それぞれ流体膜のどのような効果を用いるか答えよ。</div><details class="pdf-embed"><summary>Stribeck曲線を元問題PDFで見る</summary><object class="pdf-frame" data="./過去問PDF/2016.pdf#page=2&view=FitH" type="application/pdf"></object><div class="pdf-fallback"><a class="file" href="./過去問PDF/2016.pdf#page=2">2016年度PDFを開く</a></div></details><div class="answer"><ul><li>領域1：境界潤滑、h≪R。</li><li>領域2：混合潤滑、h≈R。</li><li>領域3：流体潤滑、h≫R。</li></ul><p>圧力発生法は動圧と静圧。曲線の横軸ηV/pが増すと、粘度・速度が増すか面圧が下がり、油膜形成が進む。</p></div></div></details>
+        <details class="question"><summary><span class="year">2017</span>全領域のh/R、動圧・静圧、スパイラル溝</summary><div class="question-body"><div class="original">(1) 領域1から3のそれぞれにおける、油膜厚さhと2面の表面粗さRの関係を示せ。
+(2) 領域3において軸受は流体膜の圧力を用いて軸を支持するが、その発生方法は2種類に分類される。それぞれ流体膜のどのような効果を用いるか答えよ。また下図4の軸受は、このうちのどの効果を用いているか答えよ。</div><details class="pdf-embed"><summary>Stribeck曲線・スパイラル溝軸受を元問題PDFで見る</summary><object class="pdf-frame" data="./過去問PDF/2017.pdf#page=2&view=FitH" type="application/pdf"></object><div class="pdf-fallback"><a class="file" href="./過去問PDF/2017.pdf#page=2">2017年度PDFを開く</a></div></details><div class="answer"><p>領域1：h≪R、領域2：h≈R、領域3：h≫R。2方法は動圧・静圧。図4のスパイラル溝軸受は回転により溝が流体を内側へ送り込み圧力を生むため、<b>動圧効果</b>を用いる。</p></div></div></details>
+        <details class="question"><summary><span class="year">2018</span>Stribeck曲線とすべり軸受の潤滑状態</summary><div class="question-body"><div class="original">Stribeck曲線とすべり軸受の潤滑状態について、それらを関係づけて説明せよ。</div><div class="answer"><p>Stribeck曲線を描き、縦軸に摩擦係数、横軸にηV/pを取る。低い側では境界潤滑で突起接触が支配し高摩擦。増加すると混合潤滑となり接触割合が減って摩擦が低下。さらに増すと流体潤滑となり面が完全分離し、粘性せん断のため摩擦係数は再び緩やかに増える。すべり軸受は通常、十分な流体潤滑状態で使用することを目指す。</p></div></div></details>
+        <details class="question"><summary><span class="year">2019</span>潤滑3状態と動圧・静圧軸受</summary><div class="question-body"><div class="original">(1) 一般的なストライベック曲線を示すとともに、「境界潤滑状態」「混合潤滑状態」「流体潤滑状態」がそれぞれどのような状態であるか述べよ。
+(2) 「動圧軸受」と「静圧軸受」とはどのような軸受であるか述べよ。</div><div class="answer"><p>(1) 2018年参照。h/Rとの関係と摩擦の支配要因を各領域に書く。(2) 動圧軸受は相対運動とくさび膜で圧力を自己発生、静圧軸受は外部から加圧流体を供給する。停止時支持、設備、剛性、発熱の比較を書く。</p></div></div></details>
+        <details class="question"><summary><span class="year">2021</span>真円型すべり軸受の非接触支持</summary><div class="question-body"><div class="original">真円型すべり軸受が軸を非接触で支持するメカニズムを流体力学的観点から説明せよ。</div><div class="answer"><p>荷重により軸中心が軸受中心から偏心すると、回転方向に狭くなるくさび状油膜が生じる。軸表面の粘性力が油をくさび部へ引き込み、連続の式と粘性流れにより油膜内圧力が上昇する。圧力分布の合力が外荷重と釣り合う位置で軸が浮上し、油膜による非接触支持となる。停止時は動圧が消える。</p><span class="draw">作図：偏心した軸、回転方向、収束くさび、圧力分布、荷重Wと支持力を記入。</span></div></div></details>
+        <details class="question"><summary><span class="year">2023</span>動圧軸受と静圧軸受</summary><div class="question-body"><div class="original">「動圧軸受」と「静圧軸受」とはどのような軸受であるか。その動作原理の違いとそれぞれの特徴を述べよ。</div><div class="answer"><p><b>動圧軸受</b>は軸の運動により収束すきまへ流体を引き込み圧力を生む。簡単で外部加圧不要だが、低速・停止時の油膜形成が弱い。<b>静圧軸受</b>は絞りを介し外部ポンプから加圧流体を供給する。停止時も支持でき低摩擦・高剛性・高精度だが、ポンプ、配管、制御が必要で供給停止対策を要する。</p></div></div></details>
+      </div>
+    </section>
+
+    <section class="page genre" id="transmission">
+      <h2>4. 歯車・ベルト・チェーン</h2>
+      <p>過去問では比較説明と歯車用語が中心。現在の手元資料にはこの章の配布資料がないため、過去問で要求される標準事項をまとめる。</p>
+      <div class="study-guide">
+        <h3>語句・原理解説</h3>
+        <div class="term-grid">
+          <div class="term"><h4>動力伝達要素の比較軸</h4><p>答案では、①速度比の正確さ、②伝達できる距離、③動力・速度、④滑り、⑤騒音、⑥潤滑・保守、⑦過負荷時、⑧費用を同じ順番で比較する。</p></div>
+          <div class="term"><h4>平歯車</h4><p>歯すじが軸に平行。製作しやすく軸方向力を生じない。かみあいが歯幅全体で急に始まるため、高速では衝撃・騒音が増えやすい。</p></div>
+          <div class="term"><h4>はすば歯車・やまば歯車</h4><p>はすば歯車は歯すじが斜めで重なりかみあい率が高く、静粛・高負荷だがスラストを生む。やまば歯車は左右逆ねじれを組み合わせ、スラストを相殺する。</p></div>
+          <div class="term"><h4>インボリュート曲線</h4><p>基礎円に張った糸をほどくときの糸端の軌跡。かみあいの共通法線が一定の作用線上にあり、中心距離が多少変化しても角速度比を一定に保ちやすい。</p></div>
+          <div class="term"><h4>一定角速度比の理由</h4><p>作用線と中心線の交点Pが固定され、瞬間中心の関係からω₁/ω₂=O₂P/O₁P=r<sub>b2</sub>/r<sub>b1</sub>=z₂/z₁となる。接触点が動いても比は変わらない。</p></div>
+          <div class="term"><h4>モジュール・ピッチ円</h4><p>モジュールm=d/zは歯の大きさ。かみ合う歯車は同じmと圧力角を持つ。ピッチ円は摩擦車として純転がりするとみなす基準円で、標準中心距離a=(d₁+d₂)/2。</p></div>
+          <div class="term"><h4>バックラッシ</h4><p>かみ合う歯面間の円周方向すきま。潤滑油、熱膨張、加工・組立誤差を吸収するため必要。過小だと発熱・焼付き、過大だと衝撃・騒音・位置決め誤差が増える。</p></div>
+          <div class="term"><h4>転位歯車</h4><p>ラック形工具を標準位置から半径方向にずらして加工する。正転位は歯元を厚くし、少歯数での切下げ防止・強度向上に有効。中心距離調整にも使う。</p></div>
+          <div class="term"><h4>平ベルト・Vベルト</h4><p>平ベルトは高速・長軸間・静粛だが滑りと大きな張力がある。Vベルトは溝のくさび効果で大きな摩擦力を得て小型化できるが、曲げ損失・摩耗がある。</p></div>
+          <div class="term"><h4>歯付きベルト・チェーン</h4><p>歯付きベルトは滑りなく同期でき、静粛・無給油だが歯飛び・異物に注意。チェーンは滑りなく長軸間・高温に対応するが、多角形作用による速度変動、騒音、給油を伴う。</p></div>
+          <div class="term"><h4>摩擦車</h4><p>接触面の摩擦力で動力を伝え、簡単・静粛で無段変速にも使える。滑りにより速度比が不正確で、大きな押付力が軸受荷重を増やし、伝達力に限界がある。</p></div>
+          <div class="term"><h4>1段・2段歯車機構</h4><p>総減速比は各段比の積。2段化すると大減速比を適切な歯数・外径で得られるが、部品、損失、バックラッシ、騒音、費用が増える。</p><span class="formula">i = (z₂/z₁)(z₄/z₃)</span></div>
+        </div>
+        <div class="must-know"><b>比較問題のコツ：</b>各方式を別々に説明せず、同じ評価軸で「長所／短所」を対にする。歯車作図では歯すじ方向と軸方向を必ず描く。</div>
+      </div>
+      <h3 class="past-title">ジャンル別過去問・模範解答</h3>
+      <div class="question-list" data-genre="歯車 ベルト チェーン 動力伝達">
+        <details class="question"><summary><span class="year">2010</span>インボリュート曲線を用いた歯車</summary><div class="question-body"><div class="original">インボリュート曲線を用いた歯車の形状と特性を説明せよ。</div><div class="answer"><p>インボリュートは基礎円に張った糸をほどくときの糸端の軌跡。歯面をこの曲線とすると、かみあいの共通法線が常に基礎円の共通接線上を通り、角速度比が一定になる。中心距離が多少変わっても速度比が変わりにくく、同一工具で歯数の異なる歯車を加工できる。歯元の切下げ、バックラッシ、接触応力には注意する。</p></div></div></details>
+        <details class="question"><summary><span class="year">2011</span>平・V・歯付きベルト</summary><div class="question-body"><div class="original">平ベルト、Vベルト、歯付きベルトのそれぞれの形状と特徴について説明せよ。</div><div class="answer"><ul><li><b>平ベルト</b>：薄い帯状。高速・長軸間・静粛だが、大きな張力と幅を要し滑りがある。</li><li><b>Vベルト</b>：台形断面でV溝に食い込み、くさび効果により大きな摩擦力。小型で大動力だが曲げ損失・摩耗がある。</li><li><b>歯付きベルト</b>：ベルト歯とプーリ歯がかみ合い、滑りなく同期伝達。給油不要で静粛だが過負荷・異物・取付張力に注意。</li></ul></div></div></details>
+        <details class="question"><summary><span class="year">2013</span>平歯車・はすば歯車・やまば歯車</summary><div class="question-body"><div class="original">平歯車、はすば歯車、やまば歯車の図を描き、特徴を詳しく説明せよ。</div><div class="answer"><ul><li><b>平歯車</b>：歯すじが軸に平行。製作容易で軸方向力なし。高速時はかみあい衝撃・騒音が大きい。</li><li><b>はすば歯車</b>：歯すじが斜めで重なりかみあい率が高く、静粛・高負荷。ただし軸方向力が生じる。</li><li><b>やまば歯車</b>：左右逆ねじれのはすばを組合せ、軸方向力を相殺。高負荷・静粛だが製作・組立が難しい。</li></ul><span class="draw">作図：軸方向、歯すじ方向、はすばのスラスト方向を矢印で示す。</span></div></div></details>
+        <details class="question"><summary><span class="year">2014</span>1段・2段歯車機構</summary><div class="question-body"><div class="original">2段歯車機構の構造を図示せよ。また、1段歯車機構と2段歯車機構の性能面での違いを説明せよ。</div><div class="answer"><p>2段歯車機構は入力小歯車→中間軸大歯車と同軸の小歯車→出力大歯車で構成する。総減速比は各段比の積 i=(z₂/z₁)(z₄/z₃)。1段より大きな減速比を無理のない歯数・外径で得られ、各段の負荷分担や配置を最適化できる。一方、部品点数、損失、バックラッシ、騒音、寸法・費用が増える。</p></div></div></details>
+        <details class="question"><summary><span class="year">2015</span>動力伝達法の比較とインボリュート</summary><div class="question-body"><div class="original">(1) 動力伝達法である歯車、ベルト、歯付きベルト、チェーン、摩擦車の長所・短所を説明せよ。
+(2) インボリュート形状について説明せよ。また、インボリュート歯車の特徴を説明せよ。</div><div class="answer"><ul><li>歯車：正確・大容量・小型／中心距離固定、騒音、潤滑。</li><li>ベルト：安価・静粛・遠距離・過負荷保護／滑り、張力、寿命。</li><li>歯付きベルト：同期・無給油・静粛／過負荷と異物に弱い。</li><li>チェーン：滑りなし・長軸間・高温可／速度変動、騒音、給油。</li><li>摩擦車：簡単・静粛・無段変速可／滑り、伝達力の限界、押付力。</li></ul><p>インボリュートの説明は2010年参照。</p></div></div></details>
+        <details class="question"><summary><span class="year">2016</span>平・V・歯付きベルトの特徴と注意点</summary><div class="question-body"><div class="original">平ベルト、Vベルト、歯付きベルトの図を描き、その特徴と使用時の注意点について説明せよ。</div><div class="answer"><p>特徴は2011年参照。共通注意点は適正張力、芯出し、プーリ径、巻付角、油・水・温度、摩耗点検。平/Vベルトは張力不足で滑り、過大張力で軸受荷重増大。歯付きベルトは歯飛び、異物かみ込み、急激な過負荷を避ける。</p></div></div></details>
+        <details class="question"><summary><span class="year">2017</span>インボリュート、モジュール、ピッチ円、バックラッシ</summary><div class="question-body"><div class="original">インボリュート形状、歯車のモジュール、ピッチ円、バックラッシについて説明せよ。</div><div class="answer"><ul><li>インボリュート：基礎円からほどく糸端の軌跡。</li><li>モジュールm=d/z：歯の大きさを表す標準量。かみ合う歯車は同じm。</li><li>ピッチ円：摩擦車として転がり接触するとみなす基準円。標準中心距離a=(d₁+d₂)/2。</li><li>バックラッシ：かみ合う歯面間の円周方向すきま。潤滑、熱膨張、加工・組立誤差を許容するが、過大だと衝撃・位置決め誤差が増える。</li></ul></div></div></details>
+        <details class="question"><summary><span class="year">2018</span>歯車種類と一定角速度比の証明</summary><div class="question-body"><div class="original">(1) 平歯車、はすば歯車、やまば歯車の図を描き、特徴を説明せよ。
+(2) インボリュート歯車では駆動側歯車の角速度と従動側歯車の角速度の比が常に一定となるが、これを証明せよ。なお、歯車の接触点は基礎円の共通接線上を移動する。</div><div class="answer"><p>(1) 2013年参照。(2) 接触点での共通法線は常に両基礎円の共通接線で、中心線との交点（ピッチ点）が固定される。瞬間中心の関係からω₁/ω₂=O₂P/O₁P=r<sub>b2</sub>/r<sub>b1</sub>=z₂/z₁となり、接触点が作用線上を移動しても一定。</p><span class="draw">作図：両基礎円、共通接線（作用線）、接触点、ピッチ点P、中心線。</span></div></div></details>
+        <details class="question"><summary><span class="year">2019</span>伝達法の長短、バックラッシ・転位歯車</summary><div class="question-body"><div class="original">(1) 動力伝達法である歯車、平ベルト、歯付きベルト、チェーンの長所と短所を説明せよ。
+(2) 歯車のバックラッシ、転位歯車について説明せよ。</div><div class="answer"><p>(1) 比較は2015年参照。(2) バックラッシは歯厚と歯溝幅の差による歯面間すきま。転位歯車はラック形工具を標準位置から半径方向にずらして切削した歯車で、正転位は歯元を厚くして切下げを防ぎ強度を高め、中心距離調整にも使う。かみあう対では転位係数和と中心距離・かみあい圧力角の関係に注意する。</p></div></div></details>
+        <details class="question"><summary><span class="year">2021</span>歯車形式、ベルト形式</summary><div class="question-body"><div class="original">(1) 平歯車、はすば歯車、やまば歯車の図を描き、特徴を説明せよ。
+(2) 平ベルト、Vベルト、歯付きベルトの図を描き、その特徴と使用時の注意点について説明せよ。</div><div class="answer"><p>(1) 2013年、(2) 2011・2016年とほぼ同型。歯すじ方向とスラストの有無、ベルト断面と滑りの有無を図で明確に区別する。</p></div></div></details>
+        <details class="question"><summary><span class="year">2023</span>歯車・平ベルト・チェーン、バックラッシ・転位</summary><div class="question-body"><div class="original">(1) 動力伝達法である歯車、平ベルト、チェーンの長所と短所を説明せよ。
+(2) 歯車のバックラッシ、転位歯車について説明せよ。</div><div class="answer"><p>2019年とほぼ同型。比較軸を「速度比の正確さ、伝達距離、負荷容量、静粛性、滑り、潤滑、費用」にそろえる。バックラッシは必要性と過大時の欠点、転位歯車は製作方法と切下げ防止・強度・中心距離調整を述べる。</p></div></div></details>
+      </div>
+    </section>
+
+    <section class="page genre" id="shaft">
+      <h2>5. 軸・キー・軸継手・シール</h2>
+      <p>2013年以降はほぼ毎回。初期は設計上の考慮事項、近年は軸径の式と軸継手の許容誤差が問われる。</p>
+      <div class="study-guide">
+        <h3>語句・原理解説</h3>
+        <div class="term-grid">
+          <div class="term"><h4>伝動軸・車軸・スピンドル</h4><p><b>伝動軸：</b>回転してトルクを伝え、曲げ＋ねじりを受ける。<b>車軸：</b>車輪等を支持し主に曲げを受ける。<b>スピンドル：</b>工作機械主軸のように高い回転精度・剛性を要する。</p></div>
+          <div class="term"><h4>軸設計の全体手順</h4><p>動力・回転数・外力 → 曲げモーメントとトルク → 材料・許容応力 → 必要径 → たわみ・ねじれ → 危険速度 → 軸受・部品配置 → 段差・キー溝 → 標準寸法・加工・組立。</p></div>
+          <div class="term"><h4>許容応力</h4><p>材料の降伏強さ・引張強さ・疲労強度等を安全率で除し、使用条件、応力集中、寸法・表面効果を考慮した設計上許される最大応力。材料強さそのものとは区別する。</p></div>
+          <div class="term"><h4>動力・回転数からトルク</h4><span class="formula">T=P/ω<br>T[N·m]=9550 P[kW]/n[rpm]</span><p>同じ動力なら低回転ほどトルクが大きく、必要軸径も大きくなる。</p></div>
+          <div class="term"><h4>中実丸軸の強度</h4><span class="formula">ねじり：τ<sub>max</sub>=16T/(πd³)≦τ<sub>a</sub><br>曲げ：σ<sub>max</sub>=32M/(πd³)≦σ<sub>a</sub></span><p>曲げとねじりが同時なら相当曲げ／相当ねじりモーメント、または相当応力で評価する。</p></div>
+          <div class="term"><h4>強度以外の条件</h4><p>たわみ・ねじれ角、軸受の許容傾き、歯車かみあい、危険速度、振動、熱変形も確認する。キー溝、段差、止め輪溝は応力集中を生むため、肩の丸みや直径差に注意する。</p></div>
+          <div class="term"><h4>キーの役割と計算</h4><p>軸とハブの相対回転を止めてトルクを伝える。平行キーが標準的。伝達力F=2T/dから、キーのせん断と側面面圧を確認する。</p><span class="formula">τ=F/(bl)　／　p=F/(h₁l)</span></div>
+          <div class="term"><h4>キーの種類</h4><p><b>平行キー：</b>側面で伝達、一般用。<b>こう配キー：</b>くさび作用で締結するが偏心を生じ得る。<b>半月キー：</b>傾きになじみやすいが深い軸溝で軸を弱める。</p></div>
+          <div class="term"><h4>軸継手</h4><p>2軸を接続してトルクを伝達し、形式により芯ずれ、振動、衝撃、熱伸びを吸収する。フランジ継手は高剛性、たわみ継手は弾性体で誤差・振動を吸収、オルダムは偏心、自在継手は偏角に対応。</p></div>
+          <div class="term"><h4>偏心・偏角・エンドプレイ</h4><p><b>偏心：</b>軸中心線が平行にずれる。<b>偏角：</b>中心線同士が角度を持つ。<b>エンドプレイ：</b>軸方向の相対変位。軸継手の許容値を超えると振動・軸受荷重・摩耗が増える。</p></div>
+          <div class="term"><h4>オイルシール</h4><p>金属環・ゴム部、軸へ接触する主リップ、接触圧を保つガータばね等からなる。油漏れを防ぎ、補助リップで異物侵入を抑える。軸表面粗さ、偏心、周速、温度、組付け傷が重要。</p></div>
+          <div class="term"><h4>選定・製図上の注意</h4><p>軸径は強度計算値を標準径へ切り上げ、軸受内径や市販シール寸法と整合させる。部品の挿入順序、工具スペース、段差、ねじ、逃げ、保守性まで含めて設計する。</p></div>
+        </div>
+        <div class="must-know"><b>「軸設計で考慮すべきこと」の定番答案：</b>強度、疲労、剛性、振動・危険速度、軸受・部品配置、応力集中、材料・熱処理、加工・組立・保守を順に書く。</div>
+      </div>
+      <div class="source-note">授業資料対応：<a class="file" href="./設計工学1（軸１）配布用.pdf">軸1</a>、<a class="file" href="./設計工学1（軸２）配布用.pdf">軸2</a>（種類、許容応力、軸径、軸継手）。</div>
+      <h3 class="past-title">ジャンル別過去問・模範解答</h3>
+      <div class="question-list" data-genre="軸 キー 軸継手 シール">
+        <details class="question"><summary><span class="year">2013</span>伝動軸・車軸・スピンドル、軸設計</summary><div class="question-body"><div class="original">(1) 軸の種類には、伝動軸、車軸、スピンドルがある。これらの違いを詳しく説明せよ。
+(2) 軸を設計する際に考慮すべきことについて詳しく説明せよ。</div><div class="answer"><ul><li><b>伝動軸</b>：回転しトルク・動力を伝える。ねじりと曲げを受ける。</li><li><b>車軸</b>：車輪等を支持し、主に曲げ荷重を受ける。固定式と回転式がある。</li><li><b>スピンドル</b>：工作機械主軸等で、高い回転精度・剛性が必要。</li></ul><p>設計では強度（曲げ・ねじり・疲労・応力集中）、剛性（たわみ・ねじれ）、危険速度、軸受配置、段差・溝、材料・熱処理、加工性、組立・保守、標準径を考える。</p></div></div></details>
+        <details class="question"><summary><span class="year">2014</span>軸設計と軸継手</summary><div class="question-body"><div class="original">(1) 軸を設計する際に考慮すべきことについて説明せよ。
+(2) 軸継手の機能を説明せよ。また、軸継手の例を2つあげて説明せよ。</div><div class="answer"><p>(1) 2013年参照。(2) 軸継手は分離した2軸を接続してトルクを伝え、形式によって芯ずれ、衝撃・振動、熱伸びを吸収する。例：フランジ継手は高剛性で正確な芯出しが必要、たわみ継手は弾性体で小さな偏心・偏角と振動を吸収する。オルダム継手や自在継手でもよい。</p></div></div></details>
+        <details class="question"><summary><span class="year">2015</span>軸設計で考慮すべき事項</summary><div class="question-body"><div class="original">軸を設計する際に考慮すべきことについて説明せよ。</div><div class="answer"><p>荷重とトルクから強度を確認し、疲労、切欠き、キー溝を考慮する。次にたわみ・ねじれと軸受の許容角、危険速度・振動、軸受・歯車等の配置、段差・肩・丸み、材料・熱処理、加工・組立・保守、標準寸法を検討する。「強度だけで決めない」が要点。</p></div></div></details>
+        <details class="question"><summary><span class="year">2016</span>軸設計とキー3種類</summary><div class="question-body"><div class="original">(1) 軸を設計する際に考慮すべきことについて説明せよ。
+(2) キーの種類を3つとりあげ、その図を描き、特徴を説明せよ。</div><div class="answer"><p>(1) 2015年参照。</p><ul><li><b>平行キー</b>：最も一般的。側面でトルクを伝え、軸方向固定は別に必要。</li><li><b>こう配キー</b>：上下面のくさび作用で締結するが、偏心を生じ得る。</li><li><b>半月キー</b>：軸溝が深く自動調心性がありテーパ軸等に使うが、軸を弱める。</li></ul><p>接線キー、すべりキー等を選んでも、構造・荷重面・用途を書けばよい。</p></div></div></details>
+        <details class="question"><summary><span class="year">2017</span>軸の種類と軸継手</summary><div class="question-body"><div class="original">(1) 軸の種類には、伝動軸、車軸、スピンドルがある。これらの違いを説明せよ。
+(2) 軸継手の機能を説明せよ。また、軸継手の例を2つあげて説明せよ。</div><div class="answer"><p>2013・2014年の組合せ。軸の目的と主荷重を区別し、軸継手は「トルク伝達＋誤差／振動の処理」として説明する。例は剛性継手とたわみ継手を1つずつ挙げると比較しやすい。</p></div></div></details>
+        <details class="question"><summary><span class="year">2018</span>軸設計で考慮すべき事項</summary><div class="question-body"><div class="original">軸を設計する際に考慮すべきことについて説明せよ。</div><div class="answer"><p>2015年と同一型。答案は①荷重・トルク、②強度・疲労、③剛性、④振動・危険速度、⑤軸受・部品配置、⑥形状・材料・加工・組立の順で整理すると漏れにくい。</p></div></div></details>
+        <details class="question"><summary><span class="year">2019</span>キー3種類とオイルシール</summary><div class="question-body"><div class="original">(1) キーの種類を3つとりあげ、その図を描き、特徴を説明せよ。
+(2) オイルシールについて図を描いて説明せよ。</div><div class="answer"><p>(1) 2016年参照。(2) オイルシールはハウジングに固定する金属環・ゴム部、軸表面に接触するリップ、接触圧を保つガータばね等からなる。油側に主リップを向け、油の漏出を防ぐ。補助リップは外部のほこり侵入を抑える。軸表面粗さ、偏心、周速、温度、潤滑、組付け傷に注意する。</p><span class="draw">断面図：軸、ハウジング、主リップ、ばね、油側／大気側を明記。</span></div></div></details>
+        <details class="question"><summary><span class="year">2021</span>軸継手、軸径・キーの選定</summary><div class="question-body"><div class="original">(1) 軸継手の機能を説明せよ。また、軸継手の例を2つあげて説明せよ。
+(2) 伝達したい動力と回転数が決まっているときの軸径およびキーの選定法に関して述べよ。可能であれば図と数式を用いて説明するのが望ましい。</div><div class="answer"><p>(1) 2014年参照。(2) 動力Pと回転数nからT=9550P/n [N·m]。中実丸軸ならτ=16T/(πd³)≦τaより必要径を求め、標準径と軸受内径を考慮して切り上げる。曲げがあれば等価曲げ／ねじりモーメントで合成する。</p><p>キーは軸径に対するJIS標準の幅b・高さhを選び、伝達力F=2T/dから、せん断τ=F/(bl)と面圧p=F/(h₁l)が許容値以下となる長さlを決める。</p></div></div></details>
+        <details class="question"><summary><span class="year">2023</span>許容応力と軸径、軸継手の許容誤差</summary><div class="question-body"><div class="original">(1) 必要な軸径を計算する際に用いる「許容応力」とは何か。また、それを用いて、荷重がかかる軸の必要軸径をどのように計算するか、式を用いて説明せよ。
+(2) 軸継手とはどのようなものか。また、軸継手が許容すべき「偏心」、「偏角」、「エンドプレイ」とはどのような誤差であるか説明せよ。</div><div class="answer"><p>(1) 許容応力は材料の基準強さを安全率で除し、使用条件・疲労・応力集中等を考慮した設計上許される最大応力。ねじりのみならτmax=16T/(πd³)≦τaからd≧{16T/(πτa)}<sup>1/3</sup>。曲げのみならσmax=32M/(πd³)≦σa。複合荷重は相当応力で評価する。</p><p>(2) 軸継手は2軸をつなぎトルクを伝える。偏心は軸中心線が平行にずれる誤差、偏角は中心線が角度を持つ誤差、エンドプレイは軸方向の相対変位。機械の組付け誤差・熱伸び・振動に応じて許容量を選ぶ。</p></div></div></details>
+      </div>
+    </section>
+
+    <section class="page" id="refs">
+      <h2>参照資料・収録方針</h2>
+      <h3>手元の授業資料</h3>
+      <ul>
+        <li><a class="file" href="./ねじの効率.pdf">ねじの効率.pdf</a></li>
+        <li><a class="file" href="./設計工学1（すべり軸受１）配布用.pdf">設計工学1（すべり軸受1）配布用.pdf</a>／<a class="file" href="./設計工学1（すべり軸受２）配布用.pdf">同2</a></li>
+        <li><a class="file" href="./設計工学1（転がり軸受１）配布用.pdf">設計工学1（転がり軸受1）配布用.pdf</a>／<a class="file" href="./設計工学1（転がり軸受２）配布用.pdf">同2</a></li>
+        <li><a class="file" href="./設計工学1（軸１）配布用.pdf">設計工学1（軸1）配布用.pdf</a>／<a class="file" href="./設計工学1（軸２）配布用.pdf">同2</a></li>
+      </ul>
+      <h3>過去問の扱い</h3>
+      <p>KU1025掲載の2010、2011、2013〜2019、2021、2023年度を対象とした。2023年度の2件は同一内容の別スキャンのため1回として整理した。2010・2011年度は小森担当と明記された問1を収録。2013〜2018年度は、現在の小森・平山担当範囲と連続する機械要素問題を学習上有用な旧担当範囲として収録。2019年度以降は小森・平山担当の全問題を収録した。</p>
+      <p><a class="file" href="https://ku1025.netlify.app/%E8%A8%AD%E8%A8%88%E5%B7%A5%E5%AD%A61.html">KU1025 設計工学1 過去問一覧を開く</a></p>
+      <p>表・軸受写真・設計図を使う設問には、問題トグル内へ元問題PDFを埋め込んだ。PDFがブラウザ内で表示されない場合は、埋め込み欄の「年度PDFを開く」を使用する。</p>
+      <div class="exam-tip"><b>注意：</b>模範解答は配布済み授業資料と標準的な機械要素設計の説明をもとに再構成した学習用答案であり、大学公式解答ではない。</div>
+      <p class="source-note">作成日：2026年7月14日　／　対象：京都大学 設計工学1 過去問対策</p>
+    </section>
+    <footer class="page">設計工学1 ジャンル別 過去問・模範解答集</footer>
+  </main>
+
+  <script>
+    const questions=[...document.querySelectorAll('details.question')];
+    const search=document.getElementById('search');
+    const statusFilter=document.getElementById('statusFilter');
+    const storageKey='design-engineering-1-progress-v1';
+    const statusOrder=['todo','reviewing','done'];
+    const statusLabels={todo:'○ 未着手',reviewing:'△ 復習中',done:'✓ 完了'};
+    let savedProgress={};
+    let storageAvailable=true;
+
+    try{savedProgress=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch(error){storageAvailable=false;savedProgress={}}
+
+    function saveProgress(){
+      if(!storageAvailable)return;
+      try{localStorage.setItem(storageKey,JSON.stringify(savedProgress))}catch(error){storageAvailable=false}
+    }
+
+    function setQuestionStatus(question,status,save=true){
+      const nextStatus=statusOrder.includes(status)?status:'todo';
+      const chip=question.querySelector(':scope>summary .progress-chip');
+      question.dataset.status=nextStatus;
+      chip.dataset.status=nextStatus;
+      chip.className='progress-chip state-'+nextStatus;
+      chip.textContent=statusLabels[nextStatus];
+      chip.setAttribute('aria-label','学習状態：'+statusLabels[nextStatus].replace(/^[○△✓] /,'')+'。押すと次の状態に変更');
+      if(save){
+        if(nextStatus==='todo')delete savedProgress[question.dataset.progressKey];
+        else savedProgress[question.dataset.progressKey]=nextStatus;
+        saveProgress();
+        updateDashboard();
+        applyFilters();
+      }
+    }
+
+    questions.forEach(question=>{
+      const summary=question.querySelector(':scope>summary');
+      const section=question.closest('.genre');
+      const key=(section?.id||'question')+'|'+summary.textContent.trim().replace(/\s+/g,' ');
+      question.dataset.progressKey=key;
+      question.dataset.searchText=question.textContent.toLowerCase();
+      const chip=document.createElement('span');
+      chip.className='progress-chip';
+      chip.setAttribute('role','button');
+      chip.setAttribute('tabindex','0');
+      chip.title='クリックで 未着手 → 復習中 → 完了 を切り替え';
+      summary.appendChild(chip);
+      const advanceStatus=event=>{
+        event.preventDefault();
+        event.stopPropagation();
+        const current=question.dataset.status;
+        setQuestionStatus(question,statusOrder[(statusOrder.indexOf(current)+1)%statusOrder.length]);
+      };
+      chip.addEventListener('click',advanceStatus);
+      chip.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' ' )advanceStatus(event)});
+      setQuestionStatus(question,savedProgress[key]||'todo',false);
+    });
+
+    function updateDashboard(){
+      const counts={todo:0,reviewing:0,done:0};
+      questions.forEach(question=>counts[question.dataset.status]++);
+      const percent=questions.length?Math.round(counts.done/questions.length*100):0;
+      document.querySelectorAll('[data-progress-percent]').forEach(el=>el.textContent=percent+'%');
+      document.querySelectorAll('[data-progress-bar]').forEach(el=>el.style.width=percent+'%');
+      document.querySelectorAll('.progress-track[role="progressbar"]').forEach(el=>el.setAttribute('aria-valuenow',percent));
+      Object.entries({...counts,total:questions.length}).forEach(([name,value])=>document.querySelectorAll('[data-count="'+name+'"]').forEach(el=>el.textContent=value));
+      document.querySelectorAll('.continue-study').forEach(button=>{
+        button.disabled=counts.done===questions.length;
+        button.textContent=counts.done===questions.length?'全問完了！':button.closest('.progress-panel')?'次の問題へ':'次の問題に取り組む';
+      });
+    }
+
+    function applyFilters(){
+      const term=search.value.trim().toLowerCase();
+      const selectedStatus=statusFilter.value;
+      questions.forEach(question=>{
+        const searchMatch=!term||question.dataset.searchText.includes(term);
+        const statusMatch=selectedStatus==='all'||question.dataset.status===selectedStatus;
+        question.classList.toggle('hidden',!searchMatch||!statusMatch);
+      });
+      document.querySelectorAll('.genre').forEach(section=>{
+        const all=[...section.querySelectorAll('details.question')];
+        const hasVisible=all.some(question=>!question.classList.contains('hidden'));
+        const guideText=(section.querySelector('.study-guide')?.textContent||'').toLowerCase();
+        const headingText=section.querySelector('h2').textContent.toLowerCase();
+        const guideMatch=selectedStatus==='all'&&term&&(guideText.includes(term)||headingText.includes(term));
+        section.classList.toggle('hidden',!hasVisible&&!guideMatch);
+      });
+    }
+
+    document.getElementById('openAll').addEventListener('click',()=>questions.filter(q=>!q.classList.contains('hidden')).forEach(q=>q.open=true));
+    document.getElementById('closeAll').addEventListener('click',()=>questions.forEach(q=>q.open=false));
+    search.addEventListener('input',applyFilters);
+    statusFilter.addEventListener('change',applyFilters);
+    document.querySelectorAll('.continue-study').forEach(button=>button.addEventListener('click',()=>{
+      const next=questions.find(question=>question.dataset.status==='reviewing')||questions.find(question=>question.dataset.status==='todo');
+      if(!next)return;
+      search.value='';
+      statusFilter.value='all';
+      applyFilters();
+      next.open=true;
+      next.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>next.querySelector(':scope>summary').focus(),450);
+    }));
+    document.querySelector('.reset-progress').addEventListener('click',()=>{
+      if(!confirm(questions.length+'問すべての進捗を「未着手」に戻しますか？'))return;
+      savedProgress={};
+      saveProgress();
+      questions.forEach(question=>setQuestionStatus(question,'todo',false));
+      statusFilter.value='all';
+      updateDashboard();
+      applyFilters();
+    });
+    updateDashboard();
+    applyFilters();
+    const navLinks=[...document.querySelectorAll('.sidebar nav a')];
+    const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+      if(!visible)return;
+      navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+visible.target.id));
+    },{rootMargin:'-18% 0px -68% 0px',threshold:[0,.1,.5]});
+    sections.forEach(section=>observer.observe(section));
+  </script>
+</body>
+</html>
